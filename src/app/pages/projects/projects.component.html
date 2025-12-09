@@ -1,0 +1,41 @@
+<div class="projects-page">
+  <div class="container">
+    <h1 class="page-title">My Projects</h1>
+    <p class="page-description">
+      Discover my recent projects automatically retrieved from GitHub
+    </p>
+
+    <!-- Filtres de catégories -->
+    <div class="category-filters" *ngIf="!loading && !error && categoryFilters.length > 0">
+      <button
+        *ngFor="let filter of categoryFilters"
+        class="filter-btn"
+        [class.active]="filter.active"
+        (click)="filterByCategory(filter.category)">
+        <span class="filter-icon">{{ getCategoryIcon(filter.category) }}</span>
+        <span class="filter-label">{{ filter.category }}</span>
+        <span class="filter-count">{{ filter.count }}</span>
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading projects...</p>
+    </div>
+
+    <div *ngIf="error" class="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!loading && !error && filteredProjects.length === 0" class="empty">
+      <p>No projects found in this category</p>
+    </div>
+
+    <div class="projects-grid" *ngIf="!loading && !error && filteredProjects.length > 0">
+      <app-project-card 
+        *ngFor="let project of filteredProjects" 
+        [project]="project">
+      </app-project-card>
+    </div>
+  </div>
+</div>

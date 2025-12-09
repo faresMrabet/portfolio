@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-logo">
+      <span class="logo-text">Portfolio</span>
+    </a>
+    
+    <button class="navbar-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    
+    <ul class="navbar-menu" [class.active]="isMenuOpen">
+      <li class="navbar-item">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="navbar-link" (click)="closeMenu()">
+          Home
+        </a>
+      </li>
+      <li class="navbar-item">
+        <a routerLink="/projects" routerLinkActive="active" class="navbar-link" (click)="closeMenu()">
+          Projects
+        </a>
+      </li>
+      <li class="navbar-item">
+        <a routerLink="/contact" routerLinkActive="active" class="navbar-link" (click)="closeMenu()">
+          Contact
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
